@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A professional, responsive calculator built with HTML5, CSS3, and Vanilla JavaScript." />
+    <meta name="author" content="Hariharasudhan Kumar" />
+
+    <!-- Open Graph meta for GitHub / LinkedIn sharing -->
+    <meta property="og:title" content="Calculator Pro" />
+    <meta property="og:description" content="A modern, keyboard-accessible calculator." />
+    <meta property="og:type" content="website" />
+
+    <title>Calculator Pro</title>
+
+    <!-- Favicon: inline SVG data-URI so no external request is needed -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>"
+    />
+
+    <!-- Google Fonts - single request, two weights -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================================
+         BACKGROUND DECORATIVE ELEMENTS
+         These pure-CSS orbs give a modern glassmorphism backdrop feel.
+    ====================================================================== -->
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         MAIN WRAPPER – centres the card on all screen sizes
+    ====================================================================== -->
+    <main class="calc-wrapper" role="main">
+
+      <!-- =================================================================
+           CALCULATOR CARD
+      ================================================================== -->
+      <section
+        class="calculator"
+        aria-label="Calculator"
+        role="region"
+      >
+
+        <!-- ---------------------------------------------------------------
+             HEADER / BRAND STRIP
+        --------------------------------------------------------------- -->
+        <header class="calc-header">
+          <span class="calc-brand">
+            <span class="calc-brand__icon" aria-hidden="true">⟨/⟩</span>
+            Calc Pro
+          </span>
+          <span class="calc-shortcut-hint" aria-hidden="true">
+            Keyboard ready
+          </span>
+        </header>
+
+        <!-- ---------------------------------------------------------------
+             DISPLAY PANEL
+             - #expression  : shows the full running expression (secondary)
+             - #display      : shows the current operand / result (primary)
+        --------------------------------------------------------------- -->
+        <div class="calc-display" role="region" aria-label="Calculator display">
+          <div
+            id="expression"
+            class="calc-display__expression"
+            aria-live="polite"
+            aria-label="Expression"
+          >
+            <!-- dynamically filled by JS -->
+          </div>
+
+          <div
+            id="display"
+            class="calc-display__current"
+            aria-live="assertive"
+            aria-label="Current value"
+            aria-atomic="true"
+          >
+            0
+          </div>
+        </div>
+
+        <!-- ---------------------------------------------------------------
+             BUTTON GRID
+             Layout follows the standard 4-column calculator grid.
+             Each button carries:
+               data-action  — the logical action JS handles
+               data-value   — the character / symbol to process
+               aria-label   — accessible name for screen readers
+        --------------------------------------------------------------- -->
+        <div class="calc-buttons" role="group" aria-label="Calculator buttons">
+
+          <!-- ROW 1: AC  ⌫  %  ÷ -->
+          <button
+            class="btn btn--function btn--wide"
+            data-action="clear"
+            aria-label="Clear all (AC)"
+          >
+            AC
+          </button>
+
+          <button
+            class="btn btn--function"
+            data-action="delete"
+            aria-label="Delete last character"
+          >
+            ⌫
+          </button>
+
+          <button
+            class="btn btn--function"
+            data-action="percent"
+            aria-label="Percent"
+          >
+            %
+          </button>
+
+          <button
+            class="btn btn--operator"
+            data-action="operator"
+            data-value="÷"
+            aria-label="Divide"
+          >
+            ÷
+          </button>
+
+          <!-- ROW 2: 7  8  9  × -->
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="7"
+            aria-label="7"
+          >
+            7
+          </button>
+
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="8"
+            aria-label="8"
+          >
+            8
+          </button>
+
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="9"
+            aria-label="9"
+          >
+            9
+          </button>
+
+          <button
+            class="btn btn--operator"
+            data-action="operator"
+            data-value="×"
+            aria-label="Multiply"
+          >
+            ×
+          </button>
+
+          <!-- ROW 3: 4  5  6  − -->
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="4"
+            aria-label="4"
+          >
+            4
+          </button>
+
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="5"
+            aria-label="5"
+          >
+            5
+          </button>
+
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="6"
+            aria-label="6"
+          >
+            6
+          </button>
+
+          <button
+            class="btn btn--operator"
+            data-action="operator"
+            data-value="−"
+            aria-label="Subtract"
+          >
+            −
+          </button>
+
+          <!-- ROW 4: 1  2  3  + -->
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="1"
+            aria-label="1"
+          >
+            1
+          </button>
+
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="2"
+            aria-label="2"
+          >
+            2
+          </button>
+
+          <button
+            class="btn btn--digit"
+            data-action="digit"
+            data-value="3"
+            aria-label="3"
+          >
+            3
+          </button>
+
+          <button
+            class="btn btn--operator"
+            data-action="operator"
+            data-value="+"
+            aria-label="Add"
+          >
+            +
+          </button>
+
+          <!-- ROW 5: 0 (wide)  .  = -->
+          <button
+            class="btn btn--digit btn--zero"
+            data-action="digit"
+            data-value="0"
+            aria-label="0"
+          >
+            0
+          </button>
+
+          <button
+            class="btn btn--digit"
+            data-action="decimal"
+            aria-label="Decimal point"
+          >
+            .
+          </button>
+
+          <button
+            class="btn btn--equals"
+            data-action="equals"
+            aria-label="Equals"
+          >
+            =
+          </button>
+
+        </div><!-- /.calc-buttons -->
+
+        <!-- ---------------------------------------------------------------
+             KEYBOARD LEGEND (hidden on tiny screens, visible from 480 px)
+        --------------------------------------------------------------- -->
+        <footer class="calc-footer" aria-label="Keyboard shortcuts">
+          <span>⌨️ Keyboard: <kbd>0–9</kbd> <kbd>+ − * /</kbd> <kbd>Enter</kbd> <kbd>⌫</kbd> <kbd>Esc</kbd> <kbd>%</kbd></span>
+        </footer>
+
+      </section><!-- /.calculator -->
+    </main><!-- /.calc-wrapper -->
+
+    <!-- Load JS as a module so we can use ES2020 features safely -->
+    <script type="module" src="js/calculator.js"></script>
+  </body>
+</html>

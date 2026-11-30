@@ -1,0 +1,456 @@
+/* Full-screen studio lightbox with zoom/pan, filter presets, info drawer, and filmstrip */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 11, 14, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #f4f3ef;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    visibility var(--duration-base) var(--ease-standard);
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Lightbox Top Bar */
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 2.5vw, 1.75rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(14, 15, 18, 0.65);
+}
+
+.lightbox-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+}
+
+.lightbox-heading {
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lightbox-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 2.25rem;
+  padding-inline: 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f3ef;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.lb-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.lb-btn:disabled {
+  opacity: 0.38;
+}
+
+.lb-btn[aria-pressed="true"] {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.lb-btn--icon {
+  width: 2.25rem;
+  padding-inline: 0;
+}
+
+@media (max-width: 720px) {
+  .lb-btn-label {
+    display: none;
+  }
+}
+
+/* Main Stage & Collapsible Side Drawer */
+.lightbox-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.lightbox-media-wrap {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: calc(100dvh - 12.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center center;
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    filter var(--duration-base) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+  cursor: zoom-in;
+}
+
+.lightbox-image.is-zoomed {
+  cursor: grab;
+}
+
+.lightbox-image.is-dragging {
+  cursor: grabbing;
+  transition: filter var(--duration-base) var(--ease-standard);
+}
+
+.lightbox-image.is-switching {
+  opacity: 0.3;
+  transform: scale(0.985);
+}
+
+/* Non-destructive Visual Filter Presets */
+.lightbox-image[data-filter="noir"] {
+  filter: grayscale(100%) contrast(1.22) brightness(1.03);
+}
+
+.lightbox-image[data-filter="warm"] {
+  filter: sepia(0.28) saturate(1.28) contrast(1.05) brightness(1.02);
+}
+
+.lightbox-image[data-filter="cool"] {
+  filter: hue-rotate(-10deg) saturate(1.12) contrast(1.06) brightness(1.03);
+}
+
+.lightbox-image[data-filter="vivid"] {
+  filter: saturate(1.42) contrast(1.12);
+}
+
+/* Lightbox Loading Spinner */
+.lightbox-spinner {
+  position: absolute;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #ffffff;
+  animation: spin 0.75s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Prev / Next Floating Controls */
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 15, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.lightbox-nav-btn:hover:not(:disabled) {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-nav-btn--prev {
+  left: clamp(0.65rem, 2vw, 1.5rem);
+}
+
+.lightbox-nav-btn--next {
+  right: clamp(0.65rem, 2vw, 1.5rem);
+}
+
+/* Filter Preset Bar Floating Above Filmstrip */
+.lightbox-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(14, 15, 18, 0.75);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.filter-chip:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: #ffffff;
+  color: #111216;
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+/* Metadata Side Drawer */
+.lightbox-drawer {
+  width: min(340px, 90vw);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 20, 25, 0.96);
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .lightbox-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.drawer-category {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.drawer-title {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.drawer-description {
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(244, 243, 239, 0.78);
+}
+
+.drawer-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.spec-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.spec-value {
+  margin-top: 0.15rem;
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.drawer-section-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.54);
+  margin-bottom: 0.55rem;
+}
+
+.drawer-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #f4f3ef;
+}
+
+.swatch-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.swatch-color {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.drawer-tag-btn {
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.drawer-tag-btn:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Bottom Thumbnail Filmstrip */
+.lightbox-filmstrip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  background: rgba(10, 11, 14, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.filmstrip-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3.75rem;
+  height: 2.65rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.52;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.filmstrip-thumb:hover {
+  opacity: 0.9;
+}
+
+.filmstrip-thumb[aria-current="true"] {
+  opacity: 1;
+  border-color: var(--accent-primary);
+  transform: scale(1.06);
+}
+
+.filmstrip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

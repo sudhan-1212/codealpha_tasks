@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lumina Archive — A curated, accessible responsive image gallery featuring category filtering, real-time search, editorial layouts, and an interactive studio lightbox."
+    />
+    <title>Lumina Archive — Curated Visual Gallery</title>
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/lightbox.css" />
+  </head>
+  <body>
+    <a href="#gallery-main" class="skip-link">Skip to gallery</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand" aria-label="Lumina Archive home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="9" cy="9" r="2"></circle>
+              <path d="m21 15-5-5L5 21"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Lumina Archive</span>
+            <span class="brand-subtitle">Visual &amp; Generative Index</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          >
+            <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">Curated Exhibition · Issue 04</p>
+          <h1 id="hero-heading" class="hero-title">Light, Form &amp; Latent Space.</h1>
+          <p class="hero-description">
+            An editorial archive bridging architectural photography, wild landscapes, minimalist studies, and generative vision experiments.
+          </p>
+        </div>
+
+        <aside class="hero-metrics" aria-label="Collection summary">
+          <div class="metric-item">
+            <span id="metric-total" class="metric-value">0</span>
+            <span class="metric-label">Curated Works</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span id="metric-categories" class="metric-value">0</span>
+            <span class="metric-label">Categories</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span id="metric-saved" class="metric-value">0</span>
+            <span class="metric-label">Saved</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Gallery filters and search">
+      <div class="container controls-inner">
+        <div class="controls-top-row">
+          <nav id="category-nav" class="category-nav" aria-label="Image categories"></nav>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <label for="search-input" class="sr-only">Search gallery works</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search title, creator, tags..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <kbd id="search-kbd-hint" class="search-kbd" aria-hidden="true">/</kbd>
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear-btn"
+              aria-label="Clear search query"
+              hidden
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-bottom-row">
+          <div class="tool-cluster">
+            <div class="select-wrapper">
+              <label for="sort-select" class="sr-only">Sort images</label>
+              <select id="sort-select" class="sort-select">
+                <option value="curated">Sort: Curated Order</option>
+                <option value="newest">Sort: Newest First</option>
+                <option value="title-asc">Sort: Title (A–Z)</option>
+                <option value="title-desc">Sort: Title (Z–A)</option>
+              </select>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+
+            <button
+              type="button"
+              id="saved-filter-btn"
+              class="icon-btn"
+              aria-pressed="false"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+              </svg>
+              <span>Saved Only</span>
+            </button>
+          </div>
+
+          <div class="segmented-control" role="group" aria-label="Grid layout density">
+            <button type="button" class="segment-btn" data-layout-option="editorial" aria-pressed="true" title="Editorial layout">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="11" height="8" rx="1"></rect>
+                <rect x="16" y="3" width="5" height="8" rx="1"></rect>
+                <rect x="3" y="13" width="7" height="8" rx="1"></rect>
+                <rect x="12" y="13" width="9" height="8" rx="1"></rect>
+              </svg>
+              <span>Editorial</span>
+            </button>
+            <button type="button" class="segment-btn" data-layout-option="uniform" aria-pressed="false" title="Uniform grid">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="1"></rect>
+                <rect x="13" y="3" width="8" height="8" rx="1"></rect>
+                <rect x="3" y="13" width="8" height="8" rx="1"></rect>
+                <rect x="13" y="13" width="8" height="8" rx="1"></rect>
+              </svg>
+              <span>Uniform</span>
+            </button>
+            <button type="button" class="segment-btn" data-layout-option="compact" aria-pressed="false" title="Compact square grid">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                <rect x="9.5" y="3" width="5" height="5" rx="1"></rect>
+                <rect x="16" y="3" width="5" height="5" rx="1"></rect>
+                <rect x="3" y="9.5" width="5" height="5" rx="1"></rect>
+                <rect x="9.5" y="9.5" width="5" height="5" rx="1"></rect>
+                <rect x="16" y="9.5" width="5" height="5" rx="1"></rect>
+              </svg>
+              <span>Compact</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main id="gallery-main" class="gallery-section" tabindex="-1">
+      <div class="container">
+        <div class="results-meta">
+          <div class="results-summary" id="results-summary">
+            Loading curated works...
+          </div>
+          <div class="tool-cluster">
+            <span id="active-tag-chip" class="active-tag-chip" hidden>
+              <span id="active-tag-label"></span>
+              <button type="button" id="clear-tag-btn" aria-label="Remove tag filter">×</button>
+            </span>
+            <button type="button" id="reset-filters-btn" class="icon-btn" hidden>
+              Reset all filters
+            </button>
+          </div>
+        </div>
+
+        <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+        <div id="gallery-grid" class="gallery-grid" data-layout="editorial"></div>
+
+        <section id="empty-state" class="empty-state" aria-label="No matching images" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </div>
+          <h2 class="empty-state-title">No matching works found</h2>
+          <p class="empty-state-text">
+            Try clearing your search query, switching categories, or disabling the Saved Only filter.
+          </p>
+          <button type="button" id="empty-reset-btn" class="primary-btn">
+            Show all works
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>Lumina Archive</strong> · Built with semantic HTML5, CSS3 Grid, and modular Vanilla JavaScript.
+        </p>
+        <div class="shortcut-hints" aria-label="Keyboard shortcuts">
+          <span class="shortcut-hint"><kbd>/</kbd> Search</span>
+          <span class="shortcut-hint"><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+          <span class="shortcut-hint"><kbd>I</kbd> Info</span>
+          <span class="shortcut-hint"><kbd>Esc</kbd> Close</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Studio Lightbox Modal -->
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <header class="lightbox-header">
+        <div class="lightbox-title-group">
+          <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+          <h2 id="lightbox-title" class="lightbox-heading">Artwork Title</h2>
+        </div>
+
+        <div class="lightbox-toolbar">
+          <button type="button" id="lb-zoom-out" class="lb-btn lb-btn--icon" aria-label="Zoom out" title="Zoom out (-)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3M8 11h6"></path>
+            </svg>
+          </button>
+          <button type="button" id="lb-zoom-reset" class="lb-btn" aria-label="Reset zoom level" title="Reset zoom (0)">
+            <span id="lb-zoom-label">100%</span>
+          </button>
+          <button type="button" id="lb-zoom-in" class="lb-btn lb-btn--icon" aria-label="Zoom in" title="Zoom in (+)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3M11 8v6M8 11h6"></path>
+            </svg>
+          </button>
+
+          <button type="button" id="lb-save-btn" class="lb-btn" aria-pressed="false" aria-label="Save artwork">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+            </svg>
+            <span class="lb-btn-label" id="lb-save-label">Save</span>
+          </button>
+
+          <button type="button" id="lb-info-btn" class="lb-btn" aria-pressed="true" aria-controls="lb-drawer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4M12 8h.01"></path>
+            </svg>
+            <span class="lb-btn-label">Info</span>
+          </button>
+
+          <a id="lb-download-btn" class="lb-btn" href="#" download aria-label="Download image">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="lb-btn-label">Download</span>
+          </a>
+
+          <button type="button" id="lb-close-btn" class="lb-btn lb-btn--icon" aria-label="Close lightbox (Escape)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="lightbox-body">
+        <div id="lightbox-stage" class="lightbox-stage">
+          <button
+            type="button"
+            id="lb-prev-btn"
+            class="lightbox-nav-btn lightbox-nav-btn--prev"
+            aria-label="Previous image (Left arrow)"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="lightbox-media-wrap">
+            <div id="lb-spinner" class="lightbox-spinner" hidden aria-hidden="true"></div>
+            <img
+              id="lb-image"
+              class="lightbox-image"
+              src=""
+              alt=""
+              data-filter="original"
+            />
+          </div>
+
+          <button
+            type="button"
+            id="lb-next-btn"
+            class="lightbox-nav-btn lightbox-nav-btn--next"
+            aria-label="Next image (Right arrow)"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <aside id="lb-drawer" class="lightbox-drawer" aria-label="Artwork details">
+          <div>
+            <p id="lb-drawer-category" class="drawer-category"></p>
+            <h3 id="lb-drawer-title" class="drawer-title"></h3>
+            <p id="lb-drawer-desc" class="drawer-description"></p>
+          </div>
+
+          <dl class="drawer-specs">
+            <div>
+              <dt class="spec-label">Creator / Engine</dt>
+              <dd id="lb-spec-creator" class="spec-value"></dd>
+            </div>
+            <div>
+              <dt class="spec-label">Captured / Year</dt>
+              <dd id="lb-spec-year" class="spec-value"></dd>
+            </div>
+            <div>
+              <dt class="spec-label">Dimensions</dt>
+              <dd id="lb-spec-dims" class="spec-value"></dd>
+            </div>
+            <div>
+              <dt class="spec-label">Medium / Lens</dt>
+              <dd id="lb-spec-medium" class="spec-value"></dd>
+            </div>
+          </dl>
+
+          <div>
+            <p class="drawer-section-label">Dominant Palette (click to copy)</p>
+            <div id="lb-swatches" class="drawer-swatches"></div>
+          </div>
+
+          <div>
+            <p class="drawer-section-label">Tags (click to filter)</p>
+            <div id="lb-tags" class="drawer-tags"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="lightbox-filter-bar" role="group" aria-label="Visual filter presets">
+        <button type="button" class="filter-chip" data-filter-preset="original" aria-pressed="true">Original</button>
+        <button type="button" class="filter-chip" data-filter-preset="noir" aria-pressed="false">Noir</button>
+        <button type="button" class="filter-chip" data-filter-preset="warm" aria-pressed="false">Warm Film</button>
+        <button type="button" class="filter-chip" data-filter-preset="cool" aria-pressed="false">Cool Mist</button>
+        <button type="button" class="filter-chip" data-filter-preset="vivid" aria-pressed="false">Vivid</button>
+      </div>
+
+      <nav id="lb-filmstrip" class="lightbox-filmstrip" aria-label="Filtered gallery filmstrip"></nav>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

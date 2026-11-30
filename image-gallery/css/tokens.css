@@ -1,0 +1,90 @@
+/* Design tokens: editorial museum palette, typography, spacing, and motion */
+:root {
+  /* Light theme (Gallery Paper) */
+  --bg-page: #f6f5f1;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #efede7;
+  --bg-surface-hover: #e8e5dd;
+  --bg-glass: rgba(246, 245, 241, 0.84);
+  --bg-skeleton-base: #e6e3db;
+  --bg-skeleton-shine: #f2f0ea;
+
+  --text-primary: #141413;
+  --text-secondary: #57554f;
+  --text-muted: #78756d;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: rgba(20, 20, 19, 0.1);
+  --border-strong: rgba(20, 20, 19, 0.22);
+
+  --accent-primary: #c24d2c;
+  --accent-primary-hover: #a73e20;
+  --accent-soft: rgba(194, 77, 44, 0.11);
+
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.06);
+  --shadow-md: 0 10px 30px -10px rgba(20, 20, 19, 0.14);
+  --shadow-lg: 0 24px 60px -15px rgba(20, 20, 19, 0.24);
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Spacing & Layout */
+  --container-max: 1440px;
+  --gutter: clamp(1rem, 2.5vw, 2.5rem);
+  --grid-gap: clamp(0.875rem, 1.8vw, 1.5rem);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 420ms;
+
+  /* Z-index layers */
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-lightbox: 100;
+  --z-toast: 140;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0e0f12;
+  --bg-surface: #16181d;
+  --bg-surface-elevated: #1e2128;
+  --bg-surface-hover: #262a33;
+  --bg-glass: rgba(14, 15, 18, 0.84);
+  --bg-skeleton-base: #1c1f26;
+  --bg-skeleton-shine: #272b35;
+
+  --text-primary: #f2f0eb;
+  --text-secondary: #a8a6a0;
+  --text-muted: #7c7a74;
+  --text-on-accent: #ffffff;
+
+  --border-subtle: rgba(242, 240, 235, 0.1);
+  --border-strong: rgba(242, 240, 235, 0.22);
+
+  --accent-primary: #e06b47;
+  --accent-primary-hover: #ee7c59;
+  --accent-soft: rgba(224, 107, 71, 0.15);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
